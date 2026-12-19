@@ -9,6 +9,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { NgxButton } from '@tmdjr/ngx-workshop-design-system';
 import { ExampleMongodbDocComponent } from '../../components/document-card/example-mongodb-doc.component';
 import { ExampleMongodbDocCreateFormModalComponent } from '../../components/editor/example-mongodb-doc-create-form-modal.component';
 import type {
@@ -28,6 +29,7 @@ import { CatalogViewModel } from './catalog.view-model';
     MatIconModule,
     MatInputModule,
     MatProgressBarModule,
+    NgxButton,
     ExampleMongodbDocComponent,
   ],
   template: `
@@ -62,6 +64,8 @@ import { CatalogViewModel } from './catalog.view-model';
         </mat-form-field>
         <button
           mat-flat-button
+          ngxButton
+          motion="none"
           [disabled]="vm.mutating()"
           (click)="openCreate()"
         >
@@ -87,6 +91,9 @@ import { CatalogViewModel } from './catalog.view-model';
           <p>{{ vm.error() }}</p>
           <button
             mat-button
+            ngxButton
+            motion="none"
+            surface="outline"
             [disabled]="vm.loading()"
             (click)="vm.reload()"
           >
@@ -185,8 +192,13 @@ export class ExampleMongodbDocListComponent {
     if (this.vm.mutating()) return;
     this.dialog.open(ExampleMongodbDocCreateFormModalComponent, {
       data,
+      role: 'dialog',
+      autoFocus: 'first-tabbable',
+      restoreFocus: true,
       width: '640px',
       maxWidth: '95vw',
+      panelClass: ['ngx-design-system', 'ngx-design-system-overlay'],
+      backdropClass: 'ngx-design-system-backdrop',
     });
   }
 }

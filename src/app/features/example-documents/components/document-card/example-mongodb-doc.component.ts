@@ -10,6 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
+import { NgxButton, NgxInlineStatus } from '@tmdjr/ngx-workshop-design-system';
 import type { ExampleMongodbDocDto } from '../../models/example-document.models';
 
 @Component({
@@ -22,6 +23,8 @@ import type { ExampleMongodbDocDto } from '../../models/example-document.models'
     MatCardModule,
     MatChipsModule,
     MatIconModule,
+    NgxButton,
+    NgxInlineStatus,
   ],
   template: `
     <mat-card class="document-card">
@@ -32,9 +35,12 @@ import type { ExampleMongodbDocDto } from '../../models/example-document.models'
         <mat-card-subtitle>
           <mat-chip-set aria-label="Document metadata">
             <mat-chip>{{ doc().type }}</mat-chip>
-            <mat-chip>{{
-              doc().archived ? 'Archived' : 'Active'
-            }}</mat-chip>
+            <mat-chip>
+              <ngx-inline-status
+                [label]="doc().archived ? 'Archived' : 'Active'"
+                [tone]="doc().archived ? 'neutral' : 'success'"
+              />
+            </mat-chip>
           </mat-chip-set>
         </mat-card-subtitle>
       </mat-card-header>
@@ -61,6 +67,9 @@ import type { ExampleMongodbDocDto } from '../../models/example-document.models'
       <mat-card-actions align="end">
         <button
           mat-button
+          ngxButton
+          motion="none"
+          surface="outline"
           [disabled]="disabled()"
           (click)="edit.emit(doc())"
         >
@@ -68,6 +77,10 @@ import type { ExampleMongodbDocDto } from '../../models/example-document.models'
         </button>
         <button
           mat-button
+          ngxButton
+          motion="none"
+          surface="outline"
+          tone="danger"
           [disabled]="disabled()"
           (click)="remove.emit(doc())"
         >

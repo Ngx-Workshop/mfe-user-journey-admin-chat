@@ -8,6 +8,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import { NgxButton } from '@tmdjr/ngx-workshop-design-system';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
@@ -24,6 +25,7 @@ import { EditorViewModel } from './editor.view-model';
   imports: [
     ReactiveFormsModule,
     MatButtonModule,
+    NgxButton,
     MatDialogModule,
     DocumentFormComponent,
   ],
@@ -55,6 +57,9 @@ import { EditorViewModel } from './editor.view-model';
       <mat-dialog-actions align="end">
         <button
           mat-button
+          ngxButton
+          motion="none"
+          surface="outline"
           type="button"
           [disabled]="vm.submitting()"
           (click)="close()"
@@ -63,6 +68,8 @@ import { EditorViewModel } from './editor.view-model';
         </button>
         <button
           mat-flat-button
+          ngxButton
+          motion="none"
           type="submit"
           [disabled]="vm.form.invalid || vm.submitting()"
         >

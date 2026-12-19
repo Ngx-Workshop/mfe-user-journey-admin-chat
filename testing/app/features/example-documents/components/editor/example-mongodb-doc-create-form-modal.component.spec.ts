@@ -14,9 +14,7 @@ import { exampleDocument } from '../../../../../fixtures/example-document';
 
 describe('Editor dialog composition', () => {
   it('submits nested form inputs, stays open on failure and closes only after successful retry', () => {
-    const dialog = jasmine.createSpyObj('MatDialogRef', ['close'], {
-      disableClose: false,
-    });
+    const dialog = { close: jasmine.createSpy('close'), disableClose: false };
     TestBed.configureTestingModule({
       imports: [ExampleMongodbDocCreateFormModalComponent],
       providers: [
@@ -43,10 +41,19 @@ describe('Editor dialog composition', () => {
     const form = fixture.nativeElement.querySelector(
       'form'
     ) as HTMLFormElement;
+    const cancel = form.querySelector<HTMLButtonElement>('button[type="button"][ngxButton]')!;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"][ngxButton]')!;
+    expect(submit.disabled).toBeFalse();
     form.dispatchEvent(
       new Event('submit', { bubbles: true, cancelable: true })
     );
     const request = http.expectOne('/api/example-crud');
+    fixture.detectChanges();
+    expect(submit.disabled).toBeTrue();
+    expect(cancel.disabled).toBeTrue();
+    expect(dialog.disableClose).toBeTrue();
+    cancel.click();
+    expect(dialog.close).not.toHaveBeenCalled();
     expect(request.request.body.name).toBe('Created');
     request.flush(
       { message: 'Try later' },
@@ -59,6 +66,9 @@ describe('Editor dialog composition', () => {
         .textContent
     ).toContain('Try later');
     expect(name.value).toBe('Created');
+    expect(submit.disabled).toBeFalse();
+    expect(cancel.disabled).toBeFalse();
+    expect(dialog.disableClose).toBeFalse();
     form.dispatchEvent(
       new Event('submit', { bubbles: true, cancelable: true })
     );

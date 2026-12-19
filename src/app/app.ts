@@ -3,10 +3,18 @@ import { ExampleMongodbDocListComponent } from './features/example-documents/pag
 
 @Component({
   selector: 'mfe-user-journey-admin-chat',
+  host: { class: 'ngx-design-system' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ExampleMongodbDocListComponent],
   template: `<ngx-example-mongodb-doc-list />`,
-  styles: [':host { display: block; }'],
+  styles: [`
+    :host {
+      display: block;
+      color: var(--ngx-color-text);
+      background: var(--ngx-color-canvas);
+      font-family: var(--ngx-font-body);
+    }
+  `],
 })
 export class App {}
 export default App;
